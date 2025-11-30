@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Contact - Beauty Service</title>
+</head>
+<style>
+    * {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+}
+
+body {
+  background-color: #f1ddeb;   /* light lavender like screenshot */
+  color: #333;
+}
+
+/* Navbar (same as previous page) */
+.navbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #4d264f;
+  color: #fff;
+  padding: 12px 60px;
+}
+
+.nav-logo {
+  font-size: 22px;
+  font-weight: bold;
+}
+
+.nav-links a {
+  margin: 0 14px;
+  text-decoration: none;
+  color: #f4f4f4;
+  font-size: 15px;
+}
+
+.nav-links a.active {
+  font-weight: bold;
+}
+
+.nav-right {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+}
+
+.search-box {
+  position: relative;
+}
+
+.search-box input {
+  padding: 6px 28px 6px 10px;
+  border-radius: 20px;
+  border: none;
+  font-size: 14px;
+}
+
+.search-icon {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 13px;
+}
+
+.user-icon {
+  font-size: 20px;
+}
+
+/* Page */
+.page {
+  max-width: 1100px;
+  margin: 28px auto 60px;
+  padding: 0 16px;
+}
+
+.page-title {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+/* Pink top strip */
+.contact-strip {
+  background-color: #ff61c5;
+  border-radius: 10px;
+  padding: 24px 30px;
+  display: flex;
+  justify-content: space-between;
+  gap: 30px;
+  color: #000;
+}
+
+.strip-column h3 {
+  margin-bottom: 8px;
+}
+
+.strip-column p {
+  font-size: 14px;
+  margin-bottom: 6px;
+}
+
+.social-row span {
+  margin-right: 10px;
+}
+
+/* Reach Us section */
+.reach {
+  margin-top: 40px;
+}
+
+.reach-title {
+  text-align: center;
+  margin-bottom: 28px;
+}
+
+.reach-content {
+  display: flex;
+  gap: 40px;
+  align-items: flex-start;
+}
+
+.reach-form {
+  flex: 1;
+}
+
+.row {
+  display: flex;
+  gap: 30px;
+}
+
+.field {
+  flex: 1;
+  margin-bottom: 16px;
+}
+
+.field label {
+  display: block;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+
+.field input,
+.field textarea {
+  width: 100%;
+  border: none;
+  border-bottom: 1px solid #555;
+  background: transparent;
+  padding: 4px 0;
+  font-size: 14px;
+  resize: none;
+}
+
+.send-btn {
+  margin-top: 10px;
+  padding: 8px 30px;
+  background-color: #9f9fff;
+  border: none;
+  border-radius: 3px;
+  color: #fff;
+  cursor: pointer;
+}
+
+/* Map placeholder */
+.map-box {
+  flex: 1;
+  min-height: 230px;
+  background-image: url('map-image.jpg'); /* replace with real map image */
+  background-size: cover;
+  background-position: center;
+  border-radius: 6px;
+}
+
+/* Footer (same style as previous page) */
+.footer {
+  background-color: #3e1d40;
+  color: #ffffff;
+  padding: 30px 60px 18px;
+  font-size: 13px;
+}
+
+.footer-columns {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 40px;
+  margin-bottom: 16px;
+}
+
+.footer-col h5 {
+  margin-bottom: 10px;
+  font-size: 14px;
+}
+
+.footer-col a {
+  display: block;
+  text-decoration: none;
+  color: #e0e0e0;
+  margin-bottom: 6px;
+}
+
+.footer-col p {
+  margin-bottom: 6px;
+}
+
+.footer-bottom {
+  border-top: 1px solid #6a3f75;
+  padding-top: 10px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.footer-icons span {
+  margin-left: 10px;
+}
+
+/* Responsive */
+@media (max-width: 900px) {
+  .navbar {
+    padding: 12px 20px;
+    flex-wrap: wrap;
+  }
+
+  .contact-strip {
+    flex-direction: column;
+  }
+
+  .reach-content {
+    flex-direction: column;
+  }
+
+  .footer {
+    padding: 30px 20px 18px;
+  }
+}
+
+</style>
+<body>
+  <!-- Navbar -->
+  <header class="navbar">
+    <div class="nav-logo"><img src="logoimage.png"alt="logoimage"></div>
+    <nav class="nav-links">
+      <a href="#">Home</a>
+      <a href="#">Services</a>
+      <a href="#">Portfolio</a>
+      <a href="#">About Us</a>
+      <a href="#" class="active">Contact</a>
+    </nav>
+    <div class="nav-right">
+      <div class="search-box">
+        <input type="text" placeholder="Search">
+        <span class="search-icon">&#128269;</span>
+      </div>
+      <div class="user-icon">&#128100;</div>
+    </div>
+  </header>
+
+  <main class="page">
+    <h2 class="page-title">CONTACT</h2>
+
+    <!-- Pink info bar -->
+    <section class="contact-strip">
+      <div class="strip-column">
+        <h3>Address</h3>
+        <p>8-2-686/DR/9, Banjara Hills,<br>Hyderabad, Telangana 500034</p>
+      </div>
+
+      <div class="strip-column">
+        <h3>Contact</h3>
+        <p>Phone: 076740 83778</p>
+        <p>Email: Bookingmyna@Gmail.Com</p>
+        <div class="social-row">
+          <span></span>
+          <span></span>
+          <span></span>
+          <span></span>
+        </div>
+      </div>
+
+      <div class="strip-column">
+        <h3>Business Hours</h3>
+        <p>Mon - Fri &nbsp;&nbsp; 9:00 AM – 5:00 PM</p>
+        <p>Saturday &nbsp; 8:00 AM – 4:00 PM</p>
+        <p>Sunday &nbsp;&nbsp; Closed</p>
+      </div>
+    </section>
+
+    <!-- Reach Us -->
+    <section class="reach">
+      <h3 class="reach-title">Reach Us</h3>
+
+      <div class="reach-content">
+        <form class="reach-form">
+          <div class="row">
+            <div class="field">
+              <label>First Name</label>
+              <input type="text">
+            </div>
+            <div class="field">
+              <label>Last Name</label>
+              <input type="text">
+            </div>
+          </div>
+
+          <div class="field">
+            <label>Email*</label>
+            <input type="email">
+          </div>
+
+          <div class="field">
+            <label>Message</label>
+            <textarea rows="3"></textarea>
+          </div>
+
+          <button type="submit" class="send-btn">Send</button>
+        </form>
+
+        <div class="map-box">
+          <!-- replace with real map image -->
+           <img src="samgoogle.jpeg"alt="googlemap">
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="footer-columns">
+      <div class="footer-col">
+        <h5>Quick Links</h5>
+        <a href="#">Home</a>
+        <a href="#">About</a>
+        <a href="#">Services</a>
+        <a href="#">Portfolio</a>
+        <a href="#">Contact</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Services</h5>
+        <a href="#">Mission</a>
+        <a href="#">Integrations</a>
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Industries</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Other Links</h5>
+        <a href="#">Blog</a>
+        <a href="#">Testimonials</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Cancellation and Refund</a>
+        <a href="#">Terms of Service</a>
+      </div>
+
+      <div class="footer-col">
+        <h5>Contact Info</h5>
+        <p>8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</p>
+        <p>+91-869-011-0011</p>
+        <p>bookingmyna@gmail.com</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span>© 2008–2025 Makeover booking service. All Rights Reserved</span>
+      <div class="footer-icons">
+        
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

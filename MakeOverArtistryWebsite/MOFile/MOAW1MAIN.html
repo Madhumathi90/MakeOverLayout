@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Beauty Studio</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<style>
+    body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4e7ef;
+}
+/* NAVBAR */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #4c2c44;
+    padding: 15px 40px;
+    color: white;
+}
+.navbar nav a {
+    margin: 0 15px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+}
+.nav-right input {
+    padding: 6px 10px;
+    border-radius: 5px;
+    border: none;
+}
+.user-icon {
+    margin-left: 10px;
+    font-size: 20px;
+}
+/* Show popup when checkbox is checked */
+#toggle-login:checked ~ .login-popup {
+    display: flex;
+}
+/* HERO */
+.hero {
+    display: flex;
+    justify-content: space-between;
+    background: #f07ac1;
+    padding: 50px;
+}
+.hero-text {
+    max-width: 50%;
+}
+.hero-text h1 {
+    font-size: 40px;
+    color: white;
+}
+.hero-text p {
+    font-size: 18px;
+    color: white;
+}
+.btn {
+    background: #333;
+    color: white;
+    padding: 10px 20px;
+    margin-top: 20px;
+    border: none;
+    border-radius: 5px;
+}
+/* SERVICES GRID */
+.services {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 15px;
+    padding: 40px;
+}
+.service-card {
+    background: #9dd6e4;
+    padding: 40px 20px;
+    text-align: center;
+}
+.service-card button {
+    padding: 8px 15px;
+}
+.service-img img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* WHY CHOOSE US */
+.why {
+    display: flex;
+    align-items: center;
+    background: #ef6dc6;
+    padding: 40px;
+}
+.why img {
+    width: 350px;
+    margin-right: 40px;
+}
+/* PACKAGES */
+.packages {
+    padding: 40px;
+    
+}
+.package {
+    background: #9dd6e4;
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    justify-content: center;
+    align-items: center;
+}
+.package img{
+    width: 350px;
+    margin-right: 20px;
+}
+.package img{
+    width: 350px;
+    margin-left: 20px;
+}
+/* REVIEWS */
+.reviews {
+    display: flex;
+    justify-content: space-around;
+    padding: 40px;
+}
+.review-card {
+    background: white;
+    padding: 25px;
+    border-radius: 10px;
+    width: 28%;
+    text-align: center;
+}
+/* FOOTER */
+.footer {
+    background: #4c2c44;
+    color: white;
+    display: flex;
+    justify-content: space-around;
+    padding: 40px 20px;
+}
+.footer div p {
+    margin: 6px 0;
+}
+.copyright {
+    background: #3d2236;
+    color: white;
+    text-align: center;
+    padding: 10px;
+}
+
+</style>
+<body>
+
+<!-- NAVIGATION -->
+<header class="navbar">
+    <div class="logo"><img src="logoimage.png"alt="logo"></div>
+
+    <nav>
+        <a href="MOAW1MAIN.html">Home</a>
+        <a href="MOA1SERVICES.html"alt="services">Services</a>
+        <a href="MOA1PF1.html"alt="portfolio">Portfolio</a>
+        <a href="MOA1ABUS.html"alt="AboutUs">About Us</a>
+        <a href="MOA1CT.html"alt="contact">Contact</a>
+    </nav>
+
+    <div class="nav-right">
+        <input type="text" placeholder="Search">
+        <span class="user-icon">👤</span>
+        
+    </div>
+</header>
+
+<!-- HERO SECTION -->
+<section class="hero">
+    <div class="hero-text">
+        <h1>Quality Bridal Makeup & <br> Hair Styling Services</h1>
+        <p>Certified Professionals To Cater Your Bridal Makeup & Hairstyling Needs</p>
+        <button class="btn">Request Quote</button>
+    </div>
+
+    <img src="face2.png" class="hero-img">
+</section>
+
+<!-- SERVICE CARDS -->
+<section class="services">
+    <div class="service-card">
+        <h3>BRIDAL MAKEUP</h3>
+        <button>BOOK NOW</button>
+    </div>
+
+    <div class="service-img">
+        <img src="bridel2.jpeg" alt="bridel">
+    </div>
+
+    <div class="service-card">
+        <h3>PARTY MAKEUP</h3>
+        <button>BOOK NOW</button>
+    </div>
+
+    <div class="service-img">
+        <img src="party w2.jpg" alt="party">
+    </div>
+
+    <div class="service-img">
+        <img src="hairst.jpg" alt="hairst">
+    </div>
+
+    <div class="service-card">
+        <h3>HAIR STYLING</h3>
+        <button>BOOK NOW</button>
+    </div>
+
+     <div class="service-img">
+        <img src="saree drap.jpg" alt="sareedrap">
+    </div>
+
+    <div class="service-card">
+        <h3>SAREE DRAPING</h3>
+        <button>BOOK NOW</button>
+    </div>
+    
+
+</section>
+
+<!-- WHY CHOOSE US -->
+<section class="why">
+    <img src="makeover.png" alt="makeover">
+
+    <div>
+        <h2>Why Choose Us ?</h2>
+        <ul>
+            <li>Industry Standard Quality Products</li>
+            <li>Bridal Makeup And Hairstyling Services Provided By Certified Professionals</li>
+            <li>Advanced Professional Techniques</li>
+            <li>Affordable Bridal Makeup & Hairstyling Packages</li>
+        </ul>
+    </div>
+</section>
+
+<!-- PACKAGES -->
+<section class="packages">
+    <img src="b1.png"alt="beauty">
+    <div class="package">
+        <h3>Bridal Makeup Luxury Package</h3>
+        <p>Indulge In Bridal Elegance: Experience Our Luxury Makeup Package!</p>
+        <hr>
+        <p><b>8 Hr</b></p>
+        <p><b>Rs 25000 Negotiable</b></p>
+        <button class="btn">Request To Book</button>
+    </div>
+
+    <div class="package">
+        <h3>Bridal Makeup Premium Package</h3>
+        <p>Indulge In Bridal Elegance: Experience Our Luxury Makeup Package!</p>
+        <hr>
+        <p><b>6 Hr</b></p>
+        <p><b>Rs 20000 Negotiable</b></p>
+        <button class="btn">Request To Book</button>
+    </div>
+    <img src="b2.png"alt="beauty">
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews">
+    <div class="review-card">
+        <h2>4.7 ⭐⭐⭐⭐⭐</h2>
+        <p>Google Overall Rating</p>
+        <h3>Booking Myna</h3>
+    </div>
+
+    <div class="review-card">
+        <h3>Manoj Ponda</h3>
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>Very Quick Response With Good Artist</p>
+    </div>
+
+    <div class="review-card">
+        <h3>Shanvi Sharav</h3>
+        <p>⭐⭐⭐⭐⭐</p>
+        <p>Very Quick Response With Good Artist</p>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+
+    <div>
+        <h4>Quick Links</h4>
+        <p>Home</p>
+        <p>About</p>
+        <p>Services</p>
+        <p>Portfolio</p>
+        <p>Contact</p>
+    </div>
+
+    <div>
+        <h4>Services</h4>
+        <p>Mission</p>
+        <p>Features</p>
+        <p>Pricing</p>
+        <p>Industries</p>
+    </div>
+
+    <div>
+        <h4>Other Links</h4>
+        <p>Blog</p>
+        <p>Testimonials</p>
+        <p>Privacy Policy</p>
+        <p>Terms of Service</p>
+    </div>
+
+    <div>
+        <h4>Contact Info</h4>
+        <p>📍 Hyderabad, Telangana</p>
+        <p>📞 +91-869-011-0011</p>
+        <p>✉️ bookingmyna@gmail.com</p>
+    </div>
+</footer><hr>
+
+<div class="copyright">
+   <p> © 2008–2025 Makeover Booking Service. All Rights Reserved.</p>
+   <p></p>
+</div>
+
+</body>
+</html>

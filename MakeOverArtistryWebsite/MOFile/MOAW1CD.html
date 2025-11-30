@@ -1,0 +1,581 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Client Details - Book Your Service</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            background-color: #583150;
+            color: white;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+
+        }
+        
+        .top-nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 0;
+        }
+        .top-nav img{
+            width: 150px;
+            height: 150px;
+        }
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 30px;
+        }
+        
+        .nav-links a {
+            text-decoration: none;
+            color:white;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #6c5ce7;
+        }
+        .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.search-box {
+    background: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+}
+
+.user-icon {
+    background: #4a2244;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+        .search-icon {
+            font-size: 1.2rem;
+            cursor: pointer;
+        }
+        
+        .back-link {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 0;
+            color: #6c5ce7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        /* Main Content */
+        .main-content {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            padding: 30px 0;
+        }
+        
+        .client-form-section {
+            flex: 2;
+            min-width: 300px;
+        }
+        
+        .booking-summary-section {
+            flex: 1;
+            min-width: 300px;
+        }
+        
+        .section-card {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+            margin-bottom: 20px;
+        }
+        
+        .section-title {
+            font-size: 1.5rem;
+            margin-bottom: 20px;
+            color: #222;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .subtitle {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .login-prompt {
+            background: #f0f7ff;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+            color: #2c5aa0;
+            font-size: 0.95rem;
+        }
+        
+        .login-prompt a {
+            color: #6c5ce7;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+        }
+        
+        .required::after {
+            content: " *";
+            color: #e74c3c;
+        }
+        
+        input, textarea, select {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            transition: border 0.3s;
+        }
+        
+        input:focus, textarea:focus, select:focus {
+            border-color: #6c5ce7;
+            outline: none;
+        }
+        
+        .phone-input {
+            display: flex;
+        }
+        
+        .country-code {
+            width: 80px;
+            border-right: none;
+            border-top-right-radius: 0;
+            border-bottom-right-radius: 0;
+            background: #f5f5f5;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .phone-number {
+            border-top-left-radius: 0;
+            border-bottom-left-radius: 0;
+        }
+        
+        .address-row {
+            display: flex;
+            gap: 15px;
+        }
+        
+        .address-row .form-group {
+            flex: 1;
+        }
+        
+        textarea {
+            min-height: 120px;
+            resize: vertical;
+        }
+        
+        /* Booking Summary */
+        .service-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #6c5ce7;
+        }
+        
+        .negotiable {
+            font-size: 0.9rem;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+        
+        .booking-details {
+            margin-bottom: 20px;
+        }
+        
+        .booking-detail {
+            display: flex;
+            margin-bottom: 10px;
+        }
+        
+        .detail-label {
+            font-weight: 500;
+            width: 120px;
+        }
+        
+        .payment-details {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .payment-amount {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #6c5ce7;
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .sms-notice {
+            font-size: 0.85rem;
+            color: #666;
+            margin-bottom: 20px;
+            text-align: center;
+        }
+        
+        .book-button {
+            display: block;
+            width: 100%;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .book-button:hover {
+            background: #5b4bc4;
+        }
+        
+        /* Footer */
+        footer {
+            background: #583150;
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: 40px;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color: #ddd;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #bbb;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: white;
+        }
+        
+        .contact-info {
+            margin-bottom: 15px;
+            color: #bbb;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #444;
+            color: #999;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .main-content {
+                flex-direction: column;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+            }
+            
+            .address-row {
+                flex-direction: column;
+                gap: 0;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="container">
+            <div class="top-nav">
+                <img src="logoimage.png"alt="logoimage">
+                <ul class="nav-links">
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#">Services</a></li>
+                    <li><a href="#">Portfolio</a></li>
+                    <li><a href="#">About Us</a></li>
+                    <li><a href="#">Contact</a></li>
+                </ul>
+                <div class="nav-right">
+                    <input type="text" placeholder="Search">
+                    <div class="user-icon">👤</div>
+                </div>
+             </div>
+        </div>
+       </header>
+       <a href="#"alt=""target="_blank">Back</a>
+    <div class="container">
+        <div class="main-content">
+            <div class="client-form-section">
+                <div class="section-card">
+                    <h2 class="section-title">Client Details</h2>
+                    <p class="subtitle">Tell Us A Bit About Yourself</p>
+                    
+                    <div class="login-prompt">
+                        Already Have An Account? <a href="#">Log In</a> For Faster Booking.
+                    </div>
+                    
+                    <form>
+                        <div class="form-group">
+                            <label for="name" class="required">Name</label>
+                            <input type="text" id="name" placeholder="Your full name">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="email" class="required">Email</label>
+                            <input type="email" id="email" placeholder="your.email@example.com">
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="phone">Phone Number</label>
+                            <div class="phone-input">
+                                <div class="country-code">+91</div>
+                                <input type="tel" id="phone" class="phone-number" placeholder="Your phone number">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="street" class="required">Street</label>
+                            <input type="text" id="street" placeholder="Street address">
+                        </div>
+                        
+                        <div class="address-row">
+                            <div class="form-group">
+                                <label for="apt">Apt. / Floor No.</label>
+                                <input type="text" id="apt" placeholder="Apt, suite, floor">
+                            </div>
+                            
+                            <div class="form-group">
+                                <label for="city" class="required">City</label>
+                                <input type="text" id="city" placeholder="City">
+                            </div>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="state">State</label>
+                            <select id="state">
+                                <option value="">Select State</option>
+                                <option value="telangana">Telangana</option>
+                                <option value="andhra">Andhra Pradesh</option>
+                                <option value="karnataka">Karnataka</option>
+                                <option value="tamilnadu">Tamil Nadu</option>
+                                <option value="maharashtra">Maharashtra</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="message">Add Your Message</label>
+                            <textarea id="message" placeholder="Any special requests or additional information..."></textarea>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            
+            <div class="booking-summary-section">
+                <div class="section-card">
+                    <h2 class="section-title">Booking Details</h2>
+                    
+                    <div class="service-name">Bridal Makeup Luxury Package</div>
+                    <div class="service-price">Rs 25000</div>
+                    <div class="negotiable">Negotiable</div>
+                    
+                    <div class="booking-details">
+                        <div class="booking-detail">
+                            <div class="detail-label">Date & Time:</div>
+                            <div class="detail-value">12 May 2025 At 2:30 Am</div>
+                        </div>
+                        <div class="booking-detail">
+                            <div class="detail-label">Location:</div>
+                            <div class="detail-value">Client's Place Admin</div>
+                        </div>
+                        <div class="booking-detail">
+                            <div class="detail-label">Duration:</div>
+                            <div class="detail-value">8 Hr</div>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="section-card">
+                    <h2 class="section-title">Payment Details</h2>
+                    
+                    <div class="payment-details">
+                        <div class="payment-amount">Rs 25000</div>
+                        <div class="negotiable">Negotiable</div>
+                    </div>
+                    
+                    <p class="sms-notice">By Completing Your Booking, You Agree To Receive Related SMS Notifications.</p>
+                    
+                    <button class="book-button">Book Now</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <footer>
+        <div class="container">
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Portfolio</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Services</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Mission</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Industries</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Other Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cancellation and Refund</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</div>
+                    <div class="contact-info">+91-869-011-0011</div>
+                    <div class="contact-info">bookingmyna@gmail.com</div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2008–2025 Makeover booking service. All Rights Reserved
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            // Form validation
+            const form = document.querySelector('form');
+            const bookButton = document.querySelector('.book-button');
+            
+            bookButton.addEventListener('click', function() {
+                const name = document.getElementById('name').value;
+                const email = document.getElementById('email').value;
+                const street = document.getElementById('street').value;
+                const city = document.getElementById('city').value;
+                
+                if (!name || !email || !street || !city) {
+                    alert('Please fill in all required fields (marked with *)');
+                    return;
+                }
+                
+                // In a real application, you would submit the form here
+                alert('Booking confirmed! We will contact you soon.');
+            });
+            
+            // Back button functionality
+            const backLink = document.querySelector('.back-link');
+            backLink.addEventListener('click', function(e) {
+                e.preventDefault();
+                // In a real application, this would navigate back
+                alert('Going back to previous page');
+            });
+        });
+    </script>
+</body>
+</html>

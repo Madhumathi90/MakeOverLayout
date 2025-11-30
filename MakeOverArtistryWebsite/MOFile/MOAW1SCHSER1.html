@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schedule Your Service-1</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f8f8f8;
+            color: #333;
+            line-height: 1.6;
+            padding: 20px;
+        }
+           .navbar {
+    background: #5b2d55;
+    color: white;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 14px 40px;
+}
+
+.logo img {
+    width: 75px;
+}
+
+.nav-links {
+    list-style: none;
+    display: flex;
+    gap: 25px;
+}
+.nav-links a {
+    color: white;
+    text-decoration: none;
+    font-weight: 500;
+}
+
+.nav-right {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+.search-box {
+    background: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.search-box input {
+    border: none;
+    outline: none;
+}
+
+.user-icon {
+    background: #4a2244;
+    padding: 8px 12px;
+    border-radius: 50%;
+    cursor: pointer;
+}
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        header {
+            text-align: center;
+            padding: 30px 0;
+            margin-bottom: 30px;
+        }
+        
+        h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            color: #222;
+        }
+        
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 10px;
+        }
+        
+        .booking-container {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 30px;
+            margin-bottom: 40px;
+        }
+        
+        .booking-form {
+            flex: 2;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .service-details {
+            flex: 1;
+            min-width: 300px;
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 20px;
+            color: #222;
+            padding-bottom: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .date-selector {
+            margin-bottom: 25px;
+        }
+        
+        .date-label {
+            display: block;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+        
+        .date-input {
+            width: 100%;
+            padding: 12px 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 1rem;
+            margin-bottom: 5px;
+        }
+        
+        .date-hint {
+            font-size: 0.85rem;
+            color: #888;
+            margin-left: 10px;
+        }
+        
+        .calendar {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 20px 0;
+        }
+        
+        .calendar th {
+            background-color: #f5f5f5;
+            padding: 10px;
+            text-align: center;
+            font-weight: 600;
+            border: 1px solid #eee;
+        }
+        
+        .calendar td {
+            padding: 12px 5px;
+            text-align: center;
+            border: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+        
+        .calendar td:hover {
+            background-color: #f0f0f0;
+        }
+        
+        .calendar .selected {
+            background-color: #6c5ce7;
+            color: white;
+        }
+        
+        .calendar .other-month {
+            color: #ccc;
+        }
+        
+        .calendar-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .calendar-nav {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .calendar-nav button {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 5px 10px;
+            border-radius: 3px;
+            cursor: pointer;
+        }
+        
+        .calendar-actions {
+            display: flex;
+            justify-content: flex-end;
+            gap: 10px;
+            margin-top: 15px;
+        }
+        
+        .calendar-actions button {
+            padding: 8px 15px;
+            border: 1px solid #ddd;
+            background: white;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .calendar-actions button:hover {
+            background: #f5f5f5;
+        }
+        
+        .calendar-actions .ok-btn {
+            background: #6c5ce7;
+            color: white;
+            border: none;
+        }
+        
+        .calendar-actions .ok-btn:hover {
+            background: #5b4bc4;
+        }
+        
+        .availability-section {
+            margin-top: 30px;
+        }
+        
+        .availability-title {
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+        
+        .time-slots {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+        
+        .time-slot {
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+        
+        .time-slot:hover {
+            background: #f0f0f0;
+        }
+        
+        .time-slot.selected {
+            background: #6c5ce7;
+            color: white;
+            border-color: #6c5ce7;
+        }
+        
+        .service-name {
+            font-size: 1.2rem;
+            font-weight: 600;
+            margin-bottom: 10px;
+        }
+        
+        .service-price {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+            color: #6c5ce7;
+        }
+        
+        .negotiable {
+            font-size: 0.9rem;
+            color: #27ae60;
+            margin-bottom: 20px;
+        }
+        
+        .booking-summary {
+            background: #f9f9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin-bottom: 20px;
+        }
+        
+        .booking-summary p {
+            margin-bottom: 8px;
+        }
+        
+        .book-button {
+            display: block;
+            width: 100%;
+            background: #6c5ce7;
+            color: white;
+            border: none;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+        
+        .book-button:hover {
+            background: #5b4bc4;
+        }
+        
+        hr {
+            border: none;
+            border-top: 1px solid #eee;
+            margin: 30px 0;
+        }
+        
+        footer {
+            margin-top: 40px;
+            background: #5b2d55;
+        }
+        
+        .footer-container {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: space-between;
+            gap: 30px;
+        }
+        
+        .footer-column {
+            flex: 1;
+            min-width: 200px;
+        }
+        
+        .footer-column h3 {
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            color:white;
+        }
+        
+        .footer-links {
+            list-style: none;
+        }
+        
+        .footer-links li {
+            margin-bottom: 10px;
+        }
+        
+        .footer-links a {
+            color: #555;
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        
+        .footer-links a:hover {
+            color: #6c5ce7;
+        }
+        
+        .contact-info {
+            margin-bottom: 15px;
+            color: #555;
+        }
+        
+        .copyright {
+            text-align: center;
+            margin-top: 40px;
+            padding-top: 20px;
+            border-top: 1px solid #ddd;
+            color: #777;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .booking-container {
+                flex-direction: column;
+            }
+            
+            .footer-container {
+                flex-direction: column;
+            }
+            
+            .time-slots {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header class="navbar">
+            <div class="logo"><img src="logoimage.png"alt="logo"></div>
+
+    <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">Services</a></li>
+        <li><a href="#">Portfolio</a></li>
+        <li><a href="#">About Us</a></li>
+        <li><a href="#">Contact</a></li>
+    </ul>
+
+    <div class="nav-right">
+        <input type="text" placeholder="Search">
+        <div class="user-icon">👤</div>
+    </div>
+       </header>
+       <a href="#"alt=""target="_blank">Back</a>
+
+            <h1>Schedule Your Service</h1>
+            <p class="subtitle">Check Out Our Availability And Book The Date And Time That Works For You</p>
+        </header>
+        
+        <div class="booking-container">
+            <div class="booking-form">
+                <h2 class="section-title">Select A Date And Time</h2>
+                
+                <div class="date-selector">
+                    <label class="date-label">Date</label>
+                    <input type="text" class="date-input" value="05/12/2025">
+                    <span class="date-hint">MM/DD/YYYY</span>
+                </div>
+                
+                <div class="calendar-section">
+                    <div class="calendar-header">
+                        <div class="calendar-nav">
+                            <button>&lt;</button>
+                            <span>Aug 2025</span>
+                            <button>&gt;</button>
+                        </div>
+                        <div class="calendar-nav">
+                            <button>2025</button>
+                        </div>
+                    </div>
+                    
+                    <table class="calendar">
+                        <thead>
+                            <tr>
+                                <th>S</th>
+                                <th>M</th>
+                                <th>T</th>
+                                <th>W</th>
+                                <th>T</th>
+                                <th>F</th>
+                                <th>S</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="other-month">26</td>
+                                <td class="other-month">27</td>
+                                <td class="other-month">28</td>
+                                <td class="other-month">29</td>
+                                <td class="other-month">30</td>
+                                <td class="other-month">31</td>
+                                <td>1</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>3</td>
+                                <td>4</td>
+                                <td>5</td>
+                                <td>6</td>
+                                <td>7</td>
+                                <td>8</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>10</td>
+                                <td>11</td>
+                                <td class="selected">12</td>
+                                <td>13</td>
+                                <td>14</td>
+                                <td>15</td>
+                            </tr>
+                            <tr>
+                                <td>16</td>
+                                <td>17</td>
+                                <td>18</td>
+                                <td>19</td>
+                                <td>20</td>
+                                <td>21</td>
+                                <td>22</td>
+                            </tr>
+                            <tr>
+                                <td>23</td>
+                                <td>24</td>
+                                <td>25</td>
+                                <td>26</td>
+                                <td>27</td>
+                                <td>28</td>
+                                <td>29</td>
+                            </tr>
+                            <tr>
+                                <td class="other-month">30</td>
+                                <td class="other-month">1</td>
+                                <td class="other-month">2</td>
+                                <td class="other-month">3</td>
+                                <td class="other-month">4</td>
+                                <td class="other-month">5</td>
+                                <td class="other-month">6</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                    
+                    <div class="calendar-actions">
+                        <button class="clear-btn">Clear</button>
+                        <button class="cancel-btn">Cancel</button>
+                        <button class="ok-btn">OK</button>
+                    </div>
+                </div>
+                
+                <div class="availability-section">
+                    <h3 class="availability-title">Available For Monday 12 May</h3>
+                    <div class="time-slots">
+                        <div class="time-slot selected">2:30 am</div>
+                        <div class="time-slot">2:00 am</div>
+                        <div class="time-slot">3:30 am</div>
+                        <div class="time-slot">3:00 am</div>
+                        <div class="time-slot">4:30 am</div>
+                        <div class="time-slot">4:00 am</div>
+                        <div class="time-slot">5:30 am</div>
+                        <div class="time-slot">5:00 am</div>
+                        <div class="time-slot">6:30 am</div>
+                        <div class="time-slot">6:00 am</div>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="service-details">
+                <h2 class="section-title">Service Details</h2>
+                <div class="service-name">Bridal Makeup Luxury Package</div>
+                <div class="service-price">Rs 25000</div>
+                <div class="negotiable">Negotiable</div>
+                
+                <div class="booking-summary">
+                    <p>12 May 2025 At 2:30 Am</p>
+                    <p>Client's Place Admin</p>
+                    <p>8 Hr</p>
+                </div>
+                
+                <button class="book-button">Request To Book</button>
+            </div>
+        </div>
+        
+        <hr>
+        
+        <footer>
+            <div class="footer-container">
+                <div class="footer-column">
+                    <h3>Quick Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#">About</a></li>
+                        <li><a href="#">Services</a></li>
+                        <li><a href="#">Portfolio</a></li>
+                        <li><a href="#">Contact</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Service</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Mission</a></li>
+                        <li><a href="#">Integrations</a></li>
+                        <li><a href="#">Features</a></li>
+                        <li><a href="#">Pricing</a></li>
+                        <li><a href="#">Industries</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Other Links</h3>
+                    <ul class="footer-links">
+                        <li><a href="#">Blog</a></li>
+                        <li><a href="#">Testimonials</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Cancellation and Refund</a></li>
+                        <li><a href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                
+                <div class="footer-column">
+                    <h3>Contact Info</h3>
+                    <div class="contact-info">8-2-686/DR/9, Banjara Hills, Hyderabad, Telangana 500034</div>
+                    <div class="contact-info">+91-869-011-0011</div>
+                    <div class="contact-info">bookingmyna@gmail.com</div>
+                </div>
+            </div>
+            
+            <div class="copyright">
+                © 2008–2025 Makeover booking service. All Rights Reserved
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        // Add interactivity to the calendar and time slots
+        document.addEventListener('DOMContentLoaded', function() {
+            // Calendar date selection
+            const calendarDates = document.querySelectorAll('.calendar td:not(.other-month)');
+            calendarDates.forEach(date => {
+                date.addEventListener('click', function() {
+                    // Remove selected class from all dates
+                    calendarDates.forEach(d => d.classList.remove('selected'));
+                    // Add selected class to clicked date
+                    this.classList.add('selected');
+                });
+            });
+            
+            // Time slot selection
+            const timeSlots = document.querySelectorAll('.time-slot');
+            timeSlots.forEach(slot => {
+                slot.addEventListener('click', function() {
+                    // Remove selected class from all time slots
+                    timeSlots.forEach(s => s.classList.remove('selected'));
+                    // Add selected class to clicked time slot
+                    this.classList.add('selected');
+                    
+                    // Update the booking summary
+                    const dateElement = document.querySelector('.booking-summary p:first-child');
+                    dateElement.textContent = '12 May 2025 At ' + this.textContent;
+                });
+            });
+            
+            // Calendar navigation buttons
+            const prevBtn = document.querySelector('.calendar-nav button:first-child');
+            const nextBtn = document.querySelector('.calendar-nav button:nth-child(3)');
+            
+            prevBtn.addEventListener('click', function() {
+                alert('Previous month clicked');
+            });
+            
+            nextBtn.addEventListener('click', function() {
+                alert('Next month clicked');
+            });
+            
+            // Calendar action buttons
+            const clearBtn = document.querySelector('.clear-btn');
+            const cancelBtn = document.querySelector('.cancel-btn');
+            const okBtn = document.querySelector('.ok-btn');
+            
+            clearBtn.addEventListener('click', function() {
+                calendarDates.forEach(d => d.classList.remove('selected'));
+                timeSlots.forEach(s => s.classList.remove('selected'));
+            });
+            
+            cancelBtn.addEventListener('click', function() {
+                alert('Booking cancelled');
+            });
+            
+            okBtn.addEventListener('click', function() {
+                alert('Date confirmed');
+            });
+            
+            // Book button
+            const bookBtn = document.querySelector('.book-button');
+            bookBtn.addEventListener('click', function() {
+                alert('Booking request submitted!');
+            });
+        });
+    </script>
+</body>
+</html>
